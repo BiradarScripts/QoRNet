@@ -11,6 +11,7 @@ env/
 # Local notebooks and runtime noise
 .ipynb_checkpoints/
 .DS_Store
+.playwright-mcp/
 
 # Dataset and generated artifacts
 fpga_ml_dataset.csv

@@ -2,7 +2,7 @@
 
 **QoRNet** is an RTL-centric machine learning framework for predicting post-implementation FPGA quality of results (QoR) from RTL metadata and AMD Vivado synthesis-option profiles.
 
-The project accompanies the paper **"QoRNet: A RTL-Centric Framework for Efficient FPGA Quality-of-Results Prediction"** and provides a reproducible Kaggle-oriented training pipeline for resource, timing, and power prediction on FPGA implementation reports.
+The project accompanies the paper **"QoRNet: A RTL-Centric Framework for Efficient FPGA Quality-of-Results Prediction"** and provides a reproducible Kaggle-oriented training pipeline for resource, timing, and power prediction on the [FPGA Reports V2 Kaggle dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2).
 
 ## Why QoRNet?
 
@@ -27,7 +27,7 @@ QoRNet/
 
 ## Paper Artifact
 
-The included paper reports QoRNet on a labeled FPGA implementation corpus with:
+The included paper reports QoRNet on the [FPGA Reports V2 dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2), a labeled FPGA implementation corpus with:
 
 | Item | Value |
 | --- | ---: |
@@ -80,7 +80,7 @@ Summary metrics reported in the paper:
 ## Method Overview
 
 1. **Dataset discovery**
-   The training script searches for `fpga_ml_dataset.csv` under `/kaggle/input`, `/kaggle/working`, and `/mnt/data`. It can also extract the CSV from a zip archive in those locations.
+   The training script searches for `fpga_ml_dataset.csv` from the [FPGA Reports V2 Kaggle dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2) under `/kaggle/input`, `/kaggle/working`, and `/mnt/data`. It can also extract the CSV from a zip archive in those locations.
 
 2. **Cleaning**
    Failed implementation rows are removed when a `success` column is available. Target columns are converted to numeric values and incomplete target rows are dropped.
@@ -103,7 +103,7 @@ The current training script is designed as a one-stop Kaggle cell/script. It rep
 
 ### 1. Prepare the dataset
 
-Place `fpga_ml_dataset.csv` in a Kaggle input dataset or working directory. The expected dataset contains RTL metadata, synthesis-option columns, and one or more QoR target columns listed above.
+Attach the [FPGA Reports V2 Kaggle dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2) to the Kaggle notebook, or place `fpga_ml_dataset.csv` in a Kaggle input dataset or working directory. The expected dataset contains RTL metadata, synthesis-option columns, and one or more QoR target columns listed above.
 
 ### 2. Run training
 

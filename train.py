@@ -2,6 +2,7 @@
 # ONE-STOP FPGA SOTA KAGGLE CELL
 # Environment repair + full training + output zip
 # Paste this entire cell and run once.
+# Dataset: https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2
 # ============================================================
 
 import os
@@ -81,6 +82,7 @@ np.random.seed(SEED)
 USE_ELAPSED_SECONDS = False
 TEST_SIZE = 0.10
 TRAIN_FINAL_FULL_MODEL = True
+DATASET_URL = "https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2"
 
 OUTPUT_DIR = Path("/kaggle/working/fpga_sota_outputs")
 OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
@@ -136,7 +138,8 @@ def find_dataset_csv():
 
     raise FileNotFoundError(
         "Could not find fpga_ml_dataset.csv. "
-        "Make sure your Kaggle dataset contains the professor's zip or extracted CSV."
+        "Attach the FPGA Reports V2 Kaggle dataset or place the extracted CSV in the working directory. "
+        f"Dataset: {DATASET_URL}"
     )
 
 CSV_PATH = find_dataset_csv()
