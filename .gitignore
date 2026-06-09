@@ -1,0 +1,25 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local notebooks and runtime noise
+.ipynb_checkpoints/
+.DS_Store
+
+# Dataset and generated artifacts
+fpga_ml_dataset.csv
+*.joblib
+fpga_sota_outputs/
+fpga_sota_outputs.zip
+eval_predictions_raw.csv
+eval_predictions_summary.csv
+metrics.json
+
+# Logs
+*.log
