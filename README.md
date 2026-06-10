@@ -2,7 +2,7 @@
 
 **QoRNet** is an RTL-centric machine learning framework for predicting post-implementation FPGA quality of results (QoR) from RTL metadata and AMD Vivado synthesis-option profiles.
 
-The project accompanies the paper **"QoRNet: A RTL-Centric Framework for Efficient FPGA Quality-of-Results Prediction"** and provides a reproducible Kaggle-oriented training pipeline for resource, timing, and power prediction on the [FPGA Reports V2 Kaggle dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2).
+The project accompanies the paper **"QoRNet: A RTL-Centric Framework for Efficient FPGA Quality-of-Results Prediction"** and provides a reproducible training pipeline for resource, timing, and power prediction on the FPGA Reports V2 dataset, which is included locally in this repository.
 
 ## Why QoRNet?
 
@@ -20,17 +20,31 @@ FPGA implementation is expensive to iterate. Designers often need to evaluate ma
 
 ```text
 QoRNet/
+|-- fpga_full_dataset_package/
+|   |-- data/
+|   |   |-- fpga_ml_dataset.csv
+|   |   `-- fpga_ml_dataset.json
+|   |-- metadata/
+|   |   |-- designs.txt
+|   |   |-- flag_profiles.json
+|   |   |-- run_index.json
+|   |   `-- stats.json
+|   |-- raw_reports/
+|   `-- scripts/
+|       `-- load_data.py
+|-- .gitignore
+|-- Predicting_FPGA_Post_Implementation_Quality_from_RTL_Metadata_and_Vivado_Synthesis_Options.pdf
 |-- README.md
-|-- train.py
-`-- Predicting_FPGA_Post_Implementation_Quality_from_RTL_Metadata_and_Vivado_Synthesis_Options.pdf
+`-- train.py
+
 ```
 
 ## Paper Artifact
 
-The included paper reports QoRNet on the [FPGA Reports V2 dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2), a labeled FPGA implementation corpus with:
+The included paper reports QoRNet on the included FPGA Reports V2 dataset, a labeled FPGA implementation corpus with:
 
 | Item | Value |
-| --- | ---: |
+| --- | --- |
 | Complete labeled records | 1,152 |
 | RTL designs | 48 |
 | Synthesis profiles per design | 24 |
@@ -57,7 +71,7 @@ QoRNet predicts the following post-implementation metrics when they are present 
 The paper reports the following results on 96 held-out implementation records:
 
 | Target | Selected predictor | MAE | R2 | Exact match |
-| --- | --- | ---: | ---: | ---: |
+| --- | --- | --- | --- | --- |
 | LUT | CatBoost depth7, lr 0.03 | 1.9375 | 0.9987 | 84.38% |
 | FF | CatBoost depth8, lr 0.025 | 0.9167 | 0.9964 | 97.92% |
 | BRAM | Constant | 0.0000 | 0.0000 | 100.00% |
@@ -72,7 +86,7 @@ The paper reports the following results on 96 held-out implementation records:
 Summary metrics reported in the paper:
 
 | Metric | Value |
-| --- | ---: |
+| --- | --- |
 | Average target exact match | 94.17% |
 | Average field exact match | 97.99% |
 | Full-row exact reconstruction | 77.08% |
@@ -80,35 +94,31 @@ Summary metrics reported in the paper:
 ## Method Overview
 
 1. **Dataset discovery**
-   The training script searches for `fpga_ml_dataset.csv` from the [FPGA Reports V2 Kaggle dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2) under `/kaggle/input`, `/kaggle/working`, and `/mnt/data`. It can also extract the CSV from a zip archive in those locations.
-
+The training script loads the dataset directly from the root directory at `fpga_full_dataset_package/data/fpga_ml_dataset.csv`.
 2. **Cleaning**
-   Failed implementation rows are removed when a `success` column is available. Target columns are converted to numeric values and incomplete target rows are dropped.
-
+Failed implementation rows are removed when a `success` column is available. Target columns are converted to numeric values and incomplete target rows are dropped.
 3. **Feature engineering**
-   QoRNet combines raw metadata, Vivado option values, design-name tokens, design-family indicators, top-module descriptors, and interaction keys such as design-profile and design-directive pairs.
-
+QoRNet combines raw metadata, Vivado option values, design-name tokens, design-family indicators, top-module descriptors, and interaction keys such as design-profile and design-directive pairs.
 4. **Target-wise modeling**
-   Each QoR target is modeled separately using multiple CatBoost configurations. The script evaluates raw predictors and ensemble candidates per target.
-
+Each QoR target is modeled separately using multiple CatBoost configurations. The script evaluates raw predictors and ensemble candidates per target.
 5. **Legal-value snapping**
-   Raw predictions are snapped to the nearest context-specific value bank selected by design-profile, design-directive, top-profile, part-profile, design, top module, profile id, design family, and a global fallback.
-
+Raw predictions are snapped to the nearest context-specific value bank selected by design-profile, design-directive, top-profile, part-profile, design, top module, profile id, design family, and a global fallback.
 6. **Final model training**
-   After validation, the script trains final full-data models and exports reusable inference artifacts.
+After validation, the script trains final full-data models and exports reusable inference artifacts.
 
 ## Quick Start
 
-The current training script is designed as a one-stop Kaggle cell/script. It repairs the Kaggle Python environment, writes the full training program to `/kaggle/working/train_fpga_sota.py`, runs it in a fresh Python process, and packages the outputs.
+The current training script is designed as a standalone Python program. It runs the full training pipeline in a fresh Python process and packages the outputs.
 
-### 1. Prepare the dataset
+### 1. Locate the dataset
 
-Attach the [FPGA Reports V2 Kaggle dataset](https://www.kaggle.com/datasets/aryamanpathak/fpga-reports-v2) to the Kaggle notebook, or place `fpga_ml_dataset.csv` in a Kaggle input dataset or working directory. The expected dataset contains RTL metadata, synthesis-option columns, and one or more QoR target columns listed above.
+The dataset is already included in the repository under `fpga_full_dataset_package/data/fpga_ml_dataset.csv`. The dataset contains RTL metadata, synthesis-option columns, and one or more QoR target columns listed above.
 
 ### 2. Run training
 
 ```bash
 python train.py
+
 ```
 
 The script installs the pinned runtime stack used by the artifact:
@@ -119,14 +129,16 @@ scipy==1.14.1
 pandas==2.2.2
 catboost==1.2.7
 joblib==1.4.2
+
 ```
 
 ### 3. Download outputs
 
-After training, the main artifact is:
+After training, the main artifact generated is:
 
 ```text
-/kaggle/working/fpga_sota_outputs.zip
+fpga_sota_outputs.zip
+
 ```
 
 The zip contains:
@@ -155,17 +167,18 @@ predictions = predict_new_dataframe(
 )
 
 predictions.to_csv("qornet_predictions.csv", index=False)
+
 ```
 
 Input rows should provide the same metadata and synthesis-option columns used during training. Missing model features are filled with `NaN`, while categorical columns are normalized to strings.
 
 ## Reproducibility Notes
 
-- Random seeds are fixed to `42` for NumPy, Python, and the primary split routine.
-- Validation uses a design-stratified 90/10 split, preserving representation for each RTL design.
-- `elapsed_seconds` is excluded by default to avoid relying on runtime information as a predictive feature.
-- GPU training is used when available; otherwise the script falls back to CPU-friendly CatBoost configurations.
-- Generated model bundles and dataset files are intentionally ignored by git to keep the repository lightweight and review-friendly.
+* Random seeds are fixed to `42` for NumPy, Python, and the primary split routine.
+* Validation uses a design-stratified 90/10 split, preserving representation for each RTL design.
+* `elapsed_seconds` is excluded by default to avoid relying on runtime information as a predictive feature.
+* GPU training is used when available; otherwise the script falls back to CPU-friendly CatBoost configurations.
+* Generated model bundles and dataset files are intentionally ignored by git to keep the repository lightweight and review-friendly.
 
 ## Citation
 
@@ -178,16 +191,21 @@ If you use this artifact, please cite the accompanying paper:
   year         = {2026},
   note         = {Artifact repository}
 }
+
 ```
 
 ## Authors
 
-- Shreyas Biradar, IIIT-Bangalore
-- Aryaman Pathak, IIIT-Bangalore
-- Arun M, IIIT-Bangalore
-- Nipun Sagiraju, IIIT-Bangalore
-- Madhav Rao, IIIT-Bangalore
+* Shreyas Biradar, IIIT-Bangalore
+* Aryaman Pathak, IIIT-Bangalore
+* Arun M, IIIT-Bangalore
+* Nipun Sagiraju, IIIT-Bangalore
+* Madhav Rao, IIIT-Bangalore
 
 ## License
 
 No license file is currently included. Add a license before public reuse beyond paper review or archival evaluation.
+
+```
+
+```
