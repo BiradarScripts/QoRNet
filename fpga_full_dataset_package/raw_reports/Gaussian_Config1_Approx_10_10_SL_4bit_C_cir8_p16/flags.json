@@ -1,0 +1,13 @@
+{
+  "profile_id": 16,
+  "name": "perf_flat_full_retime",
+  "flatten_hierarchy": "full",
+  "gated_clock_conversion": "default",
+  "directive": "PerformanceOptimized",
+  "retiming": "on",
+  "fsm_extraction": "default",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

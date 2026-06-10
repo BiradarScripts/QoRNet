@@ -1,0 +1,13 @@
+{
+  "profile_id": 5,
+  "name": "runtime_opt",
+  "flatten_hierarchy": "default",
+  "gated_clock_conversion": "default",
+  "directive": "RuntimeOptimized",
+  "retiming": "default",
+  "fsm_extraction": "default",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

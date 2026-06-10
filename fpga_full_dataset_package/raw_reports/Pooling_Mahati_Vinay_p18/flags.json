@@ -1,0 +1,13 @@
+{
+  "profile_id": 18,
+  "name": "flat_full",
+  "flatten_hierarchy": "full",
+  "gated_clock_conversion": "default",
+  "directive": "default",
+  "retiming": "default",
+  "fsm_extraction": "default",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

@@ -1,0 +1,13 @@
+{
+  "profile_id": 24,
+  "name": "perf_fsm_one_hot",
+  "flatten_hierarchy": "default",
+  "gated_clock_conversion": "default",
+  "directive": "PerformanceOptimized",
+  "retiming": "default",
+  "fsm_extraction": "one_hot",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

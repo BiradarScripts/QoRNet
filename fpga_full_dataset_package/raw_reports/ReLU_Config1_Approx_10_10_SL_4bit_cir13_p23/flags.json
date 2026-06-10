@@ -1,0 +1,13 @@
+{
+  "profile_id": 23,
+  "name": "area_high_fsm_off",
+  "flatten_hierarchy": "default",
+  "gated_clock_conversion": "default",
+  "directive": "AreaOptimized_high",
+  "retiming": "default",
+  "fsm_extraction": "off",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

@@ -1,0 +1,13 @@
+{
+  "profile_id": 10,
+  "name": "fsm_sequential",
+  "flatten_hierarchy": "default",
+  "gated_clock_conversion": "default",
+  "directive": "default",
+  "retiming": "default",
+  "fsm_extraction": "sequential",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

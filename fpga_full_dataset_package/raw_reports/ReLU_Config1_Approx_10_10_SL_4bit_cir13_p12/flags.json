@@ -1,0 +1,13 @@
+{
+  "profile_id": 12,
+  "name": "max_dsp_0",
+  "flatten_hierarchy": "default",
+  "gated_clock_conversion": "default",
+  "directive": "default",
+  "retiming": "default",
+  "fsm_extraction": "default",
+  "max_bram": "default",
+  "max_dsp": "0",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}

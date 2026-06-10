@@ -1,0 +1,13 @@
+{
+  "profile_id": 14,
+  "name": "cascade_dsp_tree",
+  "flatten_hierarchy": "default",
+  "gated_clock_conversion": "default",
+  "directive": "default",
+  "retiming": "default",
+  "fsm_extraction": "default",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "tree",
+  "resource_sharing": "default"
+}

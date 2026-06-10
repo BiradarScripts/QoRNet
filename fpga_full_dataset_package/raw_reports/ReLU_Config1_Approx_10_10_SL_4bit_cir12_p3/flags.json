@@ -1,0 +1,13 @@
+{
+  "profile_id": 3,
+  "name": "area_high_flat_rebuilt",
+  "flatten_hierarchy": "rebuilt",
+  "gated_clock_conversion": "default",
+  "directive": "AreaOptimized_high",
+  "retiming": "default",
+  "fsm_extraction": "default",
+  "max_bram": "default",
+  "max_dsp": "default",
+  "cascade_dsp": "default",
+  "resource_sharing": "default"
+}
